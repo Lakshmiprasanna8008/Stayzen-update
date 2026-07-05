@@ -1,0 +1,346 @@
+/* Bank Detail Approvals - Premium Admin UI */
+.BankApprovals-bank-approvals-container {
+    padding: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: BankApprovals-fadeIn 0.6s ease-out;
+}
+
+@keyframes BankApprovals-fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.BankApprovals-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.BankApprovals-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.BankApprovals-header-icon-box {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-gradient);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 16px rgba(69, 161, 148, 0.2);
+}
+
+.BankApprovals-header-left h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #003366;
+    margin: 0;
+}
+
+.BankApprovals-header-left p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 4px 0 0 0;
+}
+
+.BankApprovals-search-box {
+    position: relative;
+    width: 320px;
+}
+
+.BankApprovals-search-box svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.BankApprovals-search-box input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.BankApprovals-search-box input:focus {
+    border-color: #45A194;
+    box-shadow: 0 0 0 4px rgba(69, 161, 148, 0.1);
+}
+
+/* Tabs */
+.BankApprovals-approval-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 14px;
+    width: fit-content;
+}
+
+.BankApprovals-tab-btn {
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.BankApprovals-tab-btn.BankApprovals-active {
+    background: white;
+    color: #45A194;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.BankApprovals-count-badge {
+    background: #e2e8f0;
+    color: #475569;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.BankApprovals-active .BankApprovals-count-badge {
+    background: #e2f2f1;
+    color: #45A194;
+}
+
+/* Table Card */
+.BankApprovals-approvals-table-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    overflow: hidden;
+}
+
+.BankApprovals-table-responsive {
+    overflow-x: auto;
+}
+
+.BankApprovals-approvals-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.BankApprovals-approvals-table th {
+    background: #fafbfc;
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.BankApprovals-approvals-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f8fafc;
+}
+
+.BankApprovals-vendor-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.BankApprovals-v-name {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.BankApprovals-v-id {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.BankApprovals-bank-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.BankApprovals-b-name {
+    font-weight: 700;
+    color: #003366;
+    font-size: 14px;
+}
+
+.BankApprovals-b-acc {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+    font-family: monospace;
+}
+
+.BankApprovals-i-code {
+    font-family: monospace;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* Status Pills */
+.BankApprovals-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.BankApprovals-status-pill.BankApprovals-pending { background: #fff7ed; color: #c2410c; }
+.BankApprovals-status-pill.BankApprovals-verified { background: #f0fdf4; color: #16a34a; }
+.BankApprovals-status-pill.BankApprovals-rejected { background: #fef2f2; color: #dc2626; }
+
+/* Actions */
+.BankApprovals-text-right { text-align: right; }
+
+.BankApprovals-action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.BankApprovals-btn-approve {
+    background: #f0fdfa;
+    color: #115e59;
+    border: 1.5px solid #ccfbf1;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.BankApprovals-btn-approve:hover:not(:disabled) { background: #45A194; color: white; border-color: #45A194; }
+
+.BankApprovals-btn-manual {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1.5px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.BankApprovals-btn-reject {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1.5px solid #fee2e2;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.BankApprovals-btn-reject:hover { background: #dc2626; color: white; border-color: #dc2626; }
+
+.BankApprovals-completed-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    background: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px dashed #e2e8f0;
+}
+
+.BankApprovals-loading-state {
+    text-align: center;
+    padding: 60px;
+    color: #64748b;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.BankApprovals-empty-state {
+    padding: 80px 0;
+}
+
+.BankApprovals-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: #cbd5e1;
+}
+
+.BankApprovals-empty-content p {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .BankApprovals-bank-approvals-container { padding: 16px; }
+    .BankApprovals-page-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .BankApprovals-search-box { width: 100%; }
+    .BankApprovals-approval-tabs { width: 100%; overflow-x: auto; }
+}
+
+.BankApprovals-completed-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.BankApprovals-btn-reject-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #fee2e2;
+    background: #fef2f2;
+    color: #ef4444;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.BankApprovals-btn-reject-small:hover:not(:disabled) {
+    background: #ef4444;
+    color: white;
+    border-color: #ef4444;
+    transform: scale(1.05);
+}
+
+.BankApprovals-btn-reject-small:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

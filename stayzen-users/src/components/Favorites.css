@@ -1,0 +1,127 @@
+.favorites-page {
+    background: #fdfdfd;
+    min-height: 100vh;
+    padding: 32px 40px 100px;
+}
+
+/* Inherit header styles from Bookings or redefine here for consistency */
+.intel-simple-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    padding: 60px 20px 80px !important;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 0 !important;
+}
+
+.intel-simple-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(69, 161, 148, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+.simple-header-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.simple-header-content h1 {
+    color: white !important;
+    font-size: 2.8rem !important;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -1.5px !important;
+}
+
+.simple-header-content p {
+    color: #94a3b8 !important;
+    font-size: 1.1rem !important;
+    font-weight: 500;
+}
+
+/* Grid Layout */
+.ex-manifest {
+    max-width: 100%;
+    margin: 0 !important;
+    position: relative;
+    z-index: 20;
+}
+
+.ex-grid-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+/* Empty State Styling */
+.favorites-empty-simple {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.favorites-empty-simple p {
+    color: #64748b;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.ex-empty-icon-box {
+    width: 100px !important;
+    height: 100px !important;
+    background: #f8fafc !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0 !important;
+    margin: 0 auto 30px !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ex-empty-state h3 {
+    font-size: 2rem !important;
+    color: #0f172a;
+}
+
+.ex-reset-btn {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 16px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 20px rgba(69, 161, 148, 0.25);
+}
+
+.ex-reset-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(69, 161, 148, 0.35);
+}
+
+@media (max-width: 768px) {
+    .favorites-page {
+        padding: 24px 16px 100px;
+    }
+
+    .simple-header-content h1 {
+        font-size: 2.5rem !important;
+    }
+
+    .ex-grid-view {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

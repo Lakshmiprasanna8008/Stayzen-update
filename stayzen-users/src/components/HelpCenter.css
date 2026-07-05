@@ -1,0 +1,345 @@
+/* Clean & Professional Help Center Styling */
+.intel-help-view {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+}
+
+.intel-help-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.intel-help-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 16px;
+    letter-spacing: -2px;
+}
+
+.intel-help-subtitle {
+    color: #64748b;
+    font-size: 1.25rem;
+    margin-bottom: 48px;
+    font-weight: 500;
+}
+
+.intel-help-search-box {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 12px 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.intel-help-search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.intel-help-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 48px;
+    align-items: start;
+}
+
+/* FAQ Section */
+.intel-faq-manifest {
+    background: white;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.manifest-header {
+    margin-bottom: 24px;
+}
+
+.manifest-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.intel-faq-item {
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.intel-faq-item:hover {
+    border-color: #45A194;
+    background: white;
+}
+
+.faq-trigger {
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.faq-inner {
+    padding: 0 20px 20px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Sidebar Styles - NEAT ALIGNMENT */
+.intel-contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Primary Contact Card */
+.intel-contact-card.primary {
+    background: #0f172a;
+    padding: 30px;
+    border-radius: 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.intel-contact-card.primary h3 {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.intel-contact-card.primary p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* Standard Contact Item */
+.intel-contact-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.intel-contact-item {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s;
+}
+
+.intel-contact-item:hover {
+    transform: translateY(-2px);
+    border-color: #45A194;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.item-icon {
+    width: 48px;
+    height: 48px;
+    background: #f0fdfa;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #45A194;
+    flex-shrink: 0;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-info label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.item-info a {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+/* Protection Box */
+.intel-protection-box {
+    background: #f0fdfa;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid rgba(69, 161, 148, 0.1);
+}
+
+.protection-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #45A194;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.intel-protection-box p {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Button Refinement */
+.intel-btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.intel-btn-primary:hover {
+    background: #158f86;
+    filter: brightness(1.1);
+}
+
+@media (max-width: 900px) {
+    .intel-help-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Container */
+    .intel-help-view {
+        padding: 24px 16px 60px;
+    }
+
+    /* Header */
+    .intel-help-header {
+        margin-bottom: 28px;
+    }
+
+    .intel-help-badge {
+        font-size: 0.75rem;
+    }
+
+    .intel-help-title {
+        font-size: 1.8rem;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+    }
+
+    .intel-help-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 24px;
+    }
+
+    /* Search */
+    .intel-help-search-box {
+        padding: 10px 16px;
+        border-radius: 12px;
+    }
+
+    .intel-help-search-box input {
+        font-size: 0.9rem;
+    }
+
+    /* Grid */
+    .intel-help-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* FAQ */
+    .intel-faq-manifest {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .manifest-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .faq-trigger {
+        padding: 14px 16px;
+        font-size: 0.9rem;
+    }
+
+    .faq-inner {
+        padding: 0 16px 16px;
+        font-size: 0.9rem;
+    }
+
+    /* Sidebar */
+    .intel-contact-card.primary {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .intel-contact-card.primary h3 {
+        font-size: 1.1rem;
+    }
+
+    .intel-contact-item {
+        padding: 14px;
+        border-radius: 14px;
+        gap: 12px;
+    }
+
+    .item-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .item-info a {
+        font-size: 0.9rem;
+    }
+
+    .intel-protection-box {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .intel-btn-primary {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+}

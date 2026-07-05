@@ -1,0 +1,212 @@
+.footer-root {
+    background: linear-gradient(to bottom right, #003366, #45A194);
+    color: white;
+    padding: 48px 32px 24px;
+    border-top: none;
+}
+
+.footer-content {
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    text-decoration: none;
+}
+
+.footer-logo {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    transform: translateY(-2px);
+    margin-right: 2px;
+}
+
+.footer-brand .brand-main {
+    font-size: 24px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.footer-brand .brand-main span {
+    color: var(--primary);
+}
+
+.footer-desc {
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+    font-size: 14px;
+    max-width: 280px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--primary-gradient);
+    transform: translateY(-4px);
+}
+
+.footer-section h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-section ul li a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.footer-section ul li a:hover {
+    color: var(--primary);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.contact-item svg {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 32px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-root {
+        padding: 20px 16px 12px !important;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 24px 16px !important;
+        margin-bottom: 24px !important;
+    }
+
+    /* Make Brand and Contact info span full width */
+    .footer-section.brand-info,
+    .footer-section.contact-info {
+        grid-column: 1 / -1 !important;
+    }
+
+    .footer-section h3 {
+        margin-bottom: 8px !important;
+        font-size: 14px !important;
+        color: white;
+        opacity: 0.9;
+    }
+
+    .footer-section ul {
+        gap: 4px !important;
+    }
+
+    .footer-section ul li a {
+        font-size: 13px !important;
+    }
+
+    .footer-desc {
+        margin-top: 8px !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        max-width: 100% !important;
+        opacity: 0.8;
+    }
+
+    .footer-logo {
+        height: 36px !important;
+    }
+
+    .footer-brand .brand-main {
+        font-size: 20px !important;
+    }
+
+    .social-links {
+        margin-top: 12px !important;
+        gap: 8px !important;
+    }
+
+    .social-links a {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .footer-bottom {
+        padding-top: 12px !important;
+    }
+
+    .footer-bottom p {
+        font-size: 11px !important;
+    }
+
+    .contact-info {
+        gap: 8px !important;
+    }
+
+    .contact-item {
+        font-size: 13px !important;
+        gap: 8px !important;
+    }
+}

@@ -1,0 +1,84 @@
+/* Allocation Row Grids - Responsive */
+.pp-allocation-row {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    display: grid;
+    /* Original excellent desktop layout */
+    grid-template-columns: 1.2fr 1fr 0.8fr 1fr 1.2fr 1fr auto;
+    gap: 12px;
+    align-items: flex-end;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.pp-allocation-row:hover {
+    border-color: var(--pp-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.pp-allocation-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+@media (max-width: 1024px) {
+    .pp-allocation-row {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 16px 12px !important;
+    }
+    
+    .pp-allocation-row > button {
+        grid-column: span 3;
+        height: 38px !important;
+        margin-top: 5px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .pp-modal-content {
+        width: 95vw !important;
+        max-height: 85vh !important;
+    }
+
+    .pp-allocation-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 15px 12px !important;
+        padding: 15px !important;
+    }
+    
+    .pp-allocation-row > button {
+        grid-column: span 2;
+        height: 40px !important;
+    }
+
+    .pp-allocation-row label {
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        margin-bottom: 4px !important;
+    }
+    
+    .pp-allocation-row .pp-form-input,
+    .pp-allocation-row .pp-form-select {
+        height: 40px !important;
+        font-size: 13px !important;
+        padding: 0 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .pp-allocation-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px 10px !important;
+    }
+    
+    .pp-allocation-row > button {
+        grid-column: span 2;
+    }
+    
+    .pp-modal-section-title {
+        font-size: 11px !important;
+    }
+}

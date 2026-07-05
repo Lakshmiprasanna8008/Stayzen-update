@@ -1,0 +1,345 @@
+.Feedback-feedback-page {
+    padding: 20px;
+}
+
+.Feedback-feedback-page .Feedback-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.Feedback-feedback-page .Feedback-header-info h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #003366;
+    margin-bottom: 5px;
+}
+
+.Feedback-feedback-page .Feedback-header-info p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.Feedback-feedback-page .Feedback-search-box input {
+    padding: 10px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    min-width: 250px;
+    font-size: 14px;
+}
+
+.Feedback-feedback-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.Feedback-stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.Feedback-stat-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.Feedback-stat-card span {
+    font-size: 24px;
+    font-weight: 800;
+    color: #45A194;
+}
+
+.Feedback-feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.Feedback-feedback-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.Feedback-feedback-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.Feedback-fb-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.Feedback-user-info h4 {
+    margin: 0;
+    color: #003366;
+    font-size: 16px;
+}
+
+.Feedback-user-info span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.Feedback-rating-badge {
+    font-size: 12px;
+}
+
+.Feedback-fb-content {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.Feedback-fb-content p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+    font-style: italic;
+    margin: 0;
+}
+
+.Feedback-fb-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.Feedback-fb-footer .Feedback-date {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.Feedback-delete-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.Feedback-delete-btn:hover {
+    background: #fef2f2;
+}
+
+.Feedback-loading-state,
+.Feedback-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #64748b;
+    background: white;
+    border-radius: 15px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* TABLET (768px) */
+@media (max-width: 768px) {
+    .Feedback-feedback-page {
+        padding: 16px;
+    }
+
+    .Feedback-feedback-page .Feedback-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .Feedback-feedback-page .Feedback-header-info h1 {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    .Feedback-feedback-page .Feedback-header-info p {
+        font-size: 12px;
+    }
+
+    .Feedback-feedback-page .Feedback-search-box input {
+        min-width: 100%;
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .Feedback-feedback-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .Feedback-stat-card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .Feedback-stat-card h3 {
+        font-size: 12px;
+    }
+
+    .Feedback-stat-card span {
+        font-size: 20px;
+    }
+
+    .Feedback-feedback-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .Feedback-feedback-card {
+        border-radius: 12px;
+        padding: 14px;
+    }
+
+    .Feedback-fb-card-header {
+        margin-bottom: 12px;
+    }
+
+    .Feedback-user-info h4 {
+        font-size: 14px;
+    }
+
+    .Feedback-user-info span {
+        font-size: 11px;
+    }
+
+    .Feedback-fb-content {
+        margin-bottom: 12px;
+    }
+
+    .Feedback-fb-content p {
+        font-size: 13px;
+    }
+
+    .Feedback-fb-footer {
+        padding-top: 12px;
+    }
+
+    .Feedback-fb-footer .Feedback-date {
+        font-size: 11px;
+    }
+
+    .Feedback-delete-btn {
+        font-size: 11px;
+    }
+}
+
+/* MOBILE (480px) */
+@media (max-width: 480px) {
+    .Feedback-feedback-page {
+        padding: 12px;
+    }
+
+    .Feedback-feedback-page .Feedback-page-header {
+        flex-direction: column;
+        margin-bottom: 16px;
+        gap: 10px;
+    }
+
+    .Feedback-feedback-page .Feedback-header-info h1 {
+        font-size: 18px;
+    }
+
+    .Feedback-feedback-page .Feedback-header-info p {
+        font-size: 11px;
+    }
+
+    .Feedback-feedback-page .Feedback-search-box input {
+        min-width: calc(100% - 8px);
+        font-size: 12px;
+        padding: 8px 10px;
+        border-radius: 8px;
+    }
+
+    .Feedback-feedback-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .Feedback-stat-card {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .Feedback-stat-card h3 {
+        font-size: 11px;
+    }
+
+    .Feedback-stat-card span {
+        font-size: 18px;
+    }
+
+    .Feedback-feedback-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .Feedback-feedback-card {
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+    .Feedback-fb-card-header {
+        margin-bottom: 10px;
+    }
+
+    .Feedback-user-info h4 {
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+
+    .Feedback-rating-badge {
+        font-size: 11px;
+    }
+
+    .Feedback-fb-content {
+        margin-bottom: 10px;
+    }
+
+    .Feedback-fb-content p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .Feedback-fb-footer {
+        padding-top: 10px;
+    }
+
+    .Feedback-fb-footer .Feedback-date {
+        font-size: 10px;
+    }
+
+    .Feedback-delete-btn {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    .Feedback-loading-state,
+    .Feedback-empty-state {
+        padding: 30px 16px;
+        border-radius: 12px;
+    }
+}

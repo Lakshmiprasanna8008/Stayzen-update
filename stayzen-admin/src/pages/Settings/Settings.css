@@ -1,0 +1,745 @@
+.Settings-settings-page {
+    animation: Settings-fadeIn 0.4s ease-out;
+}
+
+.Settings-settings-container {
+    display: flex;
+    gap: 2rem;
+    background-color: var(--bg-card);
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.Settings-settings-sidebar {
+    width: 240px;
+    background-color: #f8fafc;
+    border-right: 1px solid var(--border-color);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.Settings-settings-sidebar button {
+    text-align: left;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.Settings-settings-sidebar button:hover {
+    background-color: #f1f5f9;
+    color: var(--secondary);
+}
+
+.Settings-settings-sidebar button.Settings-active {
+    background-color: white;
+    color: var(--primary);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.Settings-settings-content {
+    flex: 1;
+    padding: 2.5rem;
+}
+
+.Settings-cms-section h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 2rem;
+}
+
+.Settings-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.Settings-banner-upload,
+.Settings-banner-item {
+    aspect-ratio: 16/9;
+    background-color: #f8fafc;
+    border-radius: 16px;
+    border: 2px dashed var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.Settings-upload-placeholder {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.Settings-banner-item {
+    border-style: solid;
+    background-color: var(--secondary);
+    color: white;
+    font-weight: 700;
+}
+
+.Settings-del-banner {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--error);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.Settings-add-btn {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.Settings-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.Settings-faq-item {
+    padding: 1.25rem;
+    background-color: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.Settings-faq-item h4 {
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+}
+
+.Settings-editor-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.Settings-editor-placeholder label {
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.Settings-editor-placeholder textarea {
+    height: 300px;
+    padding: 1.25rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    background-color: #f8fafc;
+    resize: none;
+}
+
+.Settings-save-btn {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 1rem;
+}
+
+.Settings-section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.Settings-section-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.Settings-section-head-row .Settings-section-head {
+    margin-bottom: 0;
+}
+
+.Settings-section-desc {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* ── Banners ── */
+.Settings-banner-upload-zone {
+    margin-bottom: 24px;
+}
+
+.Settings-banner-upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #f0fdfa;
+    border: 2px dashed #45A194;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #45A194;
+    transition: all 0.2s;
+}
+
+.Settings-banner-upload-label:hover:not(.Settings-uploading) {
+    background: #ccfbf1;
+}
+
+.Settings-banner-upload-label.Settings-uploading {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.Settings-banner-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+}
+
+.Settings-banner-preview-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+}
+
+.Settings-banner-item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #f8fafc;
+}
+
+.Settings-banner-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+}
+
+.Settings-del-banner {
+    background: #fee2e2;
+    color: #dc2626;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.Settings-del-banner:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* ── FAQs ── */
+.Settings-faq-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.Settings-faq-form input,
+.Settings-faq-form textarea {
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    background: white;
+    width: 100%;
+}
+
+.Settings-faq-form input:focus,
+.Settings-faq-form textarea:focus {
+    outline: none;
+    border-color: #45A194;
+}
+
+.Settings-faq-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.Settings-faq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    cursor: pointer;
+    gap: 12px;
+}
+
+.Settings-faq-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    flex: 1;
+}
+
+.Settings-faq-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.Settings-faq-answer {
+    margin: 0;
+    padding: 0 20px 16px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+}
+
+.Settings-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.Settings-icon-btn.Settings-delete {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.Settings-icon-btn.Settings-delete:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* ── Legal ── */
+.Settings-legal-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.Settings-legal-editor label {
+    font-weight: 700;
+    font-size: 13px;
+    color: #475569;
+    letter-spacing: 0.5px;
+}
+
+.Settings-legal-editor textarea {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1e293b;
+}
+
+.Settings-legal-editor textarea:focus {
+    outline: none;
+    border-color: #45A194;
+}
+
+/* ── Notifications ── */
+.Settings-notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 32px;
+}
+
+.Settings-notif-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    gap: 20px;
+    background: white;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.2s;
+}
+
+.Settings-notif-row:last-child {
+    border-bottom: none;
+}
+
+.Settings-notif-row:hover {
+    background: #f8fafc;
+}
+
+.Settings-notif-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.Settings-notif-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.Settings-notif-desc {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.Settings-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.Settings-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.Settings-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 26px;
+    transition: 0.3s;
+}
+
+.Settings-toggle-slider:before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+input:checked + .Settings-toggle-slider {
+    background: var(--primary-gradient);
+}
+
+input:checked + .Settings-toggle-slider:before {
+    transform: translateX(22px);
+}
+
+.Settings-spinning {
+    animation: Settings-spin 1s linear infinite;
+}
+
+.Settings-commission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.Settings-commission-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.Settings-box-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.Settings-perc-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 12px 20px;
+    border-radius: 14px;
+}
+
+.Settings-perc-input-wrap input {
+    border: none;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    width: 100%;
+}
+
+.Settings-perc-input-wrap input:focus {
+    outline: none;
+}
+
+.Settings-helper {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.Settings-split-visualizer {
+    margin-bottom: 40px;
+}
+
+.Settings-split-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.Settings-split-bar-preview {
+    height: 16px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    display: flex;
+    overflow: hidden;
+}
+
+.Settings-admin-bar {
+    background: var(--primary-gradient);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.Settings-vendor-bar {
+    background: #e2e8f0;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.Settings-save-settings-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.Settings-save-settings-btn:hover:not(:disabled) {
+    background: #3a8a7e;
+    transform: translateY(-2px);
+}
+
+.Settings-save-settings-btn:active {
+    transform: translateY(0);
+}
+
+.Settings-save-settings-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.Settings-spin {
+    animation: Settings-spin 1s linear infinite;
+}
+
+@keyframes Settings-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes Settings-fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* TABLET (768px) */
+@media (max-width: 768px) {
+    .Settings-settings-container {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .Settings-settings-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1rem;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.25rem;
+    }
+
+    .Settings-settings-sidebar button {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .Settings-settings-content {
+        padding: 1.5rem;
+    }
+
+    .Settings-cms-section h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .Settings-banner-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .Settings-banner-upload,
+    .Settings-banner-item {
+        aspect-ratio: 16/9;
+    }
+
+    .Settings-faq-list {
+        gap: 1rem;
+    }
+
+    .Settings-faq-item {
+        padding: 1rem;
+    }
+
+    .Settings-editor-placeholder textarea {
+        height: 250px;
+    }
+}
+
+/* MOBILE (480px) */
+@media (max-width: 480px) {
+    .Settings-settings-page {
+        animation: Settings-fadeIn 0.3s ease-out;
+    }
+
+    .Settings-settings-container {
+        flex-direction: column;
+        border-radius: 16px;
+    }
+
+    .Settings-settings-sidebar {
+        width: 100%;
+        padding: 0.75rem;
+        gap: 0.2rem;
+    }
+
+    .Settings-settings-sidebar button {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+        border-radius: 8px;
+    }
+
+    .Settings-settings-content {
+        padding: 1rem;
+    }
+
+    .Settings-cms-section h3 {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .Settings-banner-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .Settings-upload-placeholder {
+        font-size: 0.8rem;
+    }
+
+    .Settings-add-btn {
+        width: 100%;
+        padding: 0.7rem;
+        font-size: 12px;
+    }
+
+    .Settings-faq-list {
+        gap: 0.75rem;
+    }
+
+    .Settings-faq-item {
+        padding: 0.8rem;
+    }
+
+    .Settings-faq-item h4 {
+        font-size: 0.9rem;
+    }
+
+    .Settings-editor-placeholder {
+        gap: 0.75rem;
+    }
+
+    .Settings-editor-placeholder label {
+        font-size: 0.9rem;
+    }
+
+    .Settings-editor-placeholder textarea {
+        height: 200px;
+        padding: 1rem;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+
+    .Settings-save-btn {
+        padding: 0.75rem;
+        font-size: 12px;
+        border-radius: 10px;
+        margin-top: 0.75rem;
+    }
+}

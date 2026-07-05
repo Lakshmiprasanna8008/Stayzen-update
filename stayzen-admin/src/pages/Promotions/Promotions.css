@@ -1,0 +1,356 @@
+.Promotions-promotions-page {
+    animation: Promotions-fadeIn 0.4s ease-out;
+}
+
+.Promotions-add-coupon-btn {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.Promotions-add-coupon-btn:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.Promotions-promotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.Promotions-coupon-card {
+    background-color: var(--bg-card);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.Promotions-coupon-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transform: translateY(-5px);
+}
+
+.Promotions-coupon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.Promotions-coupon-code {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary);
+    background-color: #f0fdfa;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px dashed var(--primary);
+}
+
+.Promotions-status-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.Promotions-status-pill.Promotions-active {
+    background-color: #ecfdf5;
+    color: #10b981;
+}
+
+.Promotions-status-pill.Promotions-scheduled {
+    background-color: #f0f9ff;
+    color: #0ea5e9;
+}
+
+.Promotions-status-pill.Promotions-expired {
+    background-color: #fef2f2;
+    color: #ef4444;
+}
+
+.Promotions-coupon-body {
+    margin-bottom: 1.5rem;
+}
+
+.Promotions-coupon-body h3 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 2px;
+}
+
+.Promotions-coupon-body p {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.Promotions-usage-stats {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.Promotions-usage-stats strong {
+    color: var(--secondary);
+}
+
+.Promotions-coupon-footer {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 1rem;
+}
+
+.Promotions-edit-btn,
+.Promotions-del-btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.Promotions-edit-btn {
+    background-color: #f1f5f9;
+    color: var(--secondary);
+}
+
+.Promotions-del-btn {
+    background-color: #fef2f2;
+    color: var(--error);
+}
+
+.Promotions-edit-btn:hover {
+    background-color: #e2e8f0;
+}
+
+.Promotions-del-btn:hover {
+    background-color: #fee2e2;
+}
+
+/* Form Styles */
+.Promotions-promo-form-card {
+    margin-bottom: 2rem;
+}
+
+.Promotions-promo-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: center;
+}
+
+.Promotions-promo-form input,
+.Promotions-promo-form select {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    background: #f8fafc;
+}
+
+.Promotions-promo-form input:focus {
+    border-color: var(--primary);
+}
+
+.Promotions-promo-form .Promotions-save-btn {
+    padding: 12px 24px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.Promotions-loading-state,
+.Promotions-empty-state {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 992px) {
+    .Promotions-promo-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .Promotions-promo-form .Promotions-save-btn {
+        grid-column: span 2;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* TABLET (768px) */
+@media (max-width: 768px) {
+    .Promotions-promotions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+
+    .Promotions-coupon-card {
+        border-radius: 14px;
+        padding: 1.1rem;
+    }
+
+    .Promotions-coupon-header {
+        margin-bottom: 1rem;
+    }
+
+    .Promotions-coupon-code {
+        font-size: 0.9rem;
+    }
+
+    .Promotions-status-pill {
+        font-size: 0.65rem;
+        padding: 3px 8px;
+    }
+
+    .Promotions-coupon-body h3 {
+        font-size: 1.5rem;
+    }
+
+    .Promotions-coupon-body p {
+        font-size: 0.85rem;
+    }
+
+    .Promotions-usage-stats {
+        font-size: 0.8rem;
+        margin-top: 0.75rem;
+    }
+
+    .Promotions-coupon-footer {
+        gap: 8px;
+        padding-top: 0.75rem;
+    }
+
+    .Promotions-edit-btn,
+    .Promotions-del-btn {
+        padding: 6px;
+        font-size: 0.8rem;
+    }
+
+    .Promotions-promo-form {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .Promotions-promo-form input,
+    .Promotions-promo-form select {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .Promotions-promo-form .Promotions-save-btn {
+        grid-column: span 2;
+        padding: 10px;
+    }
+}
+
+/* MOBILE (480px) */
+@media (max-width: 480px) {
+    .Promotions-promotions-page {
+        animation: Promotions-fadeIn 0.3s ease-out;
+    }
+
+    .Promotions-add-coupon-btn {
+        width: 100%;
+        padding: 10px 1rem;
+        font-size: 12px;
+    }
+
+    .Promotions-promotions-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .Promotions-coupon-card {
+        border-radius: 12px;
+        padding: 0.9rem;
+    }
+
+    .Promotions-coupon-header {
+        margin-bottom: 0.75rem;
+    }
+
+    .Promotions-coupon-code {
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .Promotions-status-pill {
+        font-size: 0.6rem;
+        padding: 3px 8px;
+    }
+
+    .Promotions-coupon-body {
+        margin-bottom: 1rem;
+    }
+
+    .Promotions-coupon-body h3 {
+        font-size: 1.3rem;
+        margin-bottom: 2px;
+    }
+
+    .Promotions-coupon-body p {
+        font-size: 0.8rem;
+    }
+
+    .Promotions-usage-stats {
+        font-size: 0.75rem;
+        margin-top: 0.5rem;
+    }
+
+    .Promotions-coupon-footer {
+        gap: 6px;
+        padding-top: 0.5rem;
+    }
+
+    .Promotions-edit-btn,
+    .Promotions-del-btn {
+        padding: 5px 6px;
+        font-size: 0.75rem;
+    }
+
+    .Promotions-promo-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .Promotions-promo-form input,
+    .Promotions-promo-form select {
+        padding: 8px 10px;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .Promotions-promo-form .Promotions-save-btn {
+        grid-column: 1;
+        padding: 10px;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .Promotions-loading-state,
+    .Promotions-empty-state {
+        padding: 30px 16px;
+    }
+}
+
+@keyframes Promotions-fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,618 @@
+/* RoommateMatching.css - Admin Side */
+.RoommateMatching-prop-type-tag {
+    margin-bottom: 6px;
+}
+
+.RoommateMatching-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.RoommateMatching-badge.RoommateMatching-external {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.RoommateMatching-badge.RoommateMatching-internal {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.RoommateMatching-mini-gallery {
+    position: relative;
+    width: 60px;
+    height: 40px;
+}
+
+.RoommateMatching-admin-prop-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.RoommateMatching-plus-count {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background: var(--primary-gradient);
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    border: 2px solid white;
+    font-weight: 800;
+}
+
+.RoommateMatching-no-media {
+    font-size: 11px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Update table columns for media */
+.RoommateMatching-posts-table-wrapper th:nth-child(3),
+.RoommateMatching-posts-table-wrapper td:nth-child(3) {
+    width: 100px;
+}
+
+.RoommateMatching-roommate-admin {
+    padding: 20px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.RoommateMatching-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.RoommateMatching-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f1f5f9;
+    padding: 8px 15px;
+    border-radius: 8px;
+    width: 300px;
+}
+
+.RoommateMatching-search-box input {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+}
+
+.RoommateMatching-stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.RoommateMatching-posts-table-wrapper {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.RoommateMatching-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.RoommateMatching-admin-table th {
+    background: #f8fafc;
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.RoommateMatching-admin-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.RoommateMatching-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.RoommateMatching-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--primary-gradient);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.RoommateMatching-user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.RoommateMatching-user-details .RoommateMatching-name {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.RoommateMatching-user-details .RoommateMatching-email {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.RoommateMatching-prop-info .RoommateMatching-prop-name {
+    font-weight: 600;
+    color: #45A194;
+    display: block;
+}
+
+.RoommateMatching-location-info {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.RoommateMatching-qualities-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #475569;
+}
+
+.RoommateMatching-rent-badge {
+    display: flex;
+    flex-direction: column;
+}
+
+.RoommateMatching-rent-badge .RoommateMatching-sharing {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.RoommateMatching-rent-badge .RoommateMatching-price {
+    color: #45A194;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.RoommateMatching-action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.RoommateMatching-action-buttons button {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.RoommateMatching-del-btn {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.RoommateMatching-del-btn:hover {
+    background: #ef4444;
+    color: white;
+    transform: scale(1.1);
+}
+
+.RoommateMatching-date-text {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.RoommateMatching-loading-cell,
+.RoommateMatching-empty-cell {
+    text-align: center;
+    padding: 50px !important;
+    color: #64748b;
+    font-style: italic;
+}
+/* Interest Pill & Modal Styles */
+.RoommateMatching-interest-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.RoommateMatching-interest-pill.active {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #059669;
+}
+
+.RoommateMatching-interest-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.RoommateMatching-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.RoommateMatching-modal-content {
+    background: white;
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh;
+    border-radius: 20px;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.3s ease-out;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.RoommateMatching-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.RoommateMatching-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #003366;
+}
+
+.RoommateMatching-modal-body {
+    padding: 24px;
+}
+
+.RoommateMatching-poster-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.RoommateMatching-avatar-large {
+    width: 60px;
+    height: 60px;
+    background: #45A194;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.RoommateMatching-poster-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.RoommateMatching-meta-tag {
+    padding: 2px 10px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.RoommateMatching-detail-section {
+    margin-bottom: 20px;
+}
+
+.RoommateMatching-detail-section label {
+    display: block;
+    font-size: 12px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.RoommateMatching-image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.RoommateMatching-image-gallery img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.RoommateMatching-interest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .RoommateMatching-roommate-admin { padding: 16px 12px 100px 12px; }
+    .RoommateMatching-controls-bar { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px; }
+    .RoommateMatching-search-box { width: 100%; }
+    .RoommateMatching-stats-pill { justify-content: center; font-size: 12px; }
+    
+    .RoommateMatching-admin-table th, .RoommateMatching-admin-table td { padding: 12px; }
+    .RoommateMatching-user-details .RoommateMatching-email { display: none; }
+    .RoommateMatching-location-info { display: none; }
+    .RoommateMatching-avatar-small { width: 28px; height: 28px; font-size: 12px; }
+    
+    .RoommateMatching-poster-card { flex-direction: column; text-align: center; gap: 12px; }
+    .RoommateMatching-poster-meta { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+    .RoommateMatching-rent-badge .RoommateMatching-price { font-size: 13px; }
+    .RoommateMatching-interest-pill span { display: none; }
+    .RoommateMatching-interest-pill { padding: 6px; }
+    .RoommateMatching-action-buttons { gap: 4px; }
+    .RoommateMatching-action-buttons button { width: 28px; height: 28px; }
+    
+    .RoommateMatching-modal-content { border-radius: 0; width: 100%; max-height: 100vh; }
+    .RoommateMatching-image-gallery { grid-template-columns: 1fr 1fr; }
+}
+
+/* REFINED MOBILE CARDS */
+.RoommateMatching-desktop-only { display: table; }
+.RoommateMatching-mobile-only { display: none; }
+
+@media (max-width: 768px) {
+    .RoommateMatching-desktop-only { display: none !important; }
+    .RoommateMatching-mobile-only { display: block !important; }
+    
+    .RoommateMatching-cards-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+    
+    .RoommateMatching-mobile-post-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #f1f5f9;
+        padding: 16px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    
+    .RoommateMatching-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f8fafc;
+    }
+    
+    .RoommateMatching-card-body {
+        margin-bottom: 16px;
+    }
+    
+    .RoommateMatching-price-tag {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        background: #f8fafc;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+    
+    .RoommateMatching-card-footer {
+        display: flex;
+        justify-content: center;
+    }
+    
+    .RoommateMatching-card-footer .RoommateMatching-interest-pill {
+        width: 100%;
+        justify-content: center;
+        padding: 10px;
+    }
+    
+    /* Modal Fullscreen on Mobile */
+    .RoommateMatching-modal-content {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+    }
+    
+    .RoommateMatching-image-gallery {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* MODAL REFINEMENTS */
+.RoommateMatching-amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.RoommateMatching-amenity-chip {
+    background: #f1f8f7;
+    color: #45A194;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #ccfbf1;
+}
+
+.RoommateMatching-view-btn {
+    background: #f1f8f7;
+    color: #45A194;
+}
+
+.RoommateMatching-view-btn:hover {
+    background: #45A194;
+    color: white;
+    transform: scale(1.1);
+}
+
+.RoommateMatching-poster-info h4 {
+    margin: 0;
+    font-size: 18px;
+    color: #003366;
+}
+
+.RoommateMatching-poster-info p {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* FINAL UI TOUCHES */
+.RoommateMatching-user-profile .RoommateMatching-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.RoommateMatching-user-profile .RoommateMatching-status {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.RoommateMatching-interest-row:hover {
+    background: #f1f8f7;
+    border: 1px solid #ccfbf1;
+    transform: translateX(4px);
+    transition: all 0.2s ease;
+}
+
+.RoommateMatching-close-btn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    z-index: 100;
+    background: #f1f5f9;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.RoommateMatching-close-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    transform: rotate(90deg);
+}
+
+
+/* STATUS BADGES FOR INTEREST LIST */
+.RoommateMatching-status {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px !important;
+    letter-spacing: 0.5px;
+}
+
+.RoommateMatching-status:contains('pending') { background: #fef9c3; color: #a16207; }
+.RoommateMatching-status:contains('accepted') { background: #ecfdf5; color: #059669; }
+.RoommateMatching-status:contains('disconnected') { background: #f1f5f9; color: #64748b; }
+
+
+/* STATUS BADGES REFINED */
+.RoommateMatching-status-pending { background: #fef9c3 !important; color: #a16207 !important; }
+.RoommateMatching-status-accepted { background: #ecfdf5 !important; color: #059669 !important; }
+.RoommateMatching-status-disconnected { background: #f1f5f9 !important; color: #64748b !important; }
+

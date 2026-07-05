@@ -1,0 +1,24 @@
+{
+  "projects": {
+    "default": "stayzen-dcc00"
+  },
+  "targets": {
+    "stayzen-dcc00": {
+      "hosting": {
+        "users": [
+          "stayzen-dcc00"
+        ],
+        "vendor": [
+          "stayzen-custmer"
+        ],
+        "vendor_alt": [
+          "stayzen-vendors"
+        ],
+        "admin": [
+          "stayzen-admin-portal"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
