@@ -41,7 +41,9 @@ const BankApprovals = () => {
                     accountHolderName: approval.accountHolderName,
                     accountNumber: approval.accountNumber,
                     ifscCode: approval.ifscCode,
-                    bankName: approval.bankName
+                    bankName: approval.bankName,
+                    panNumber: approval.panNumber || '',
+                    aadhaarNumber: approval.aadhaarNumber || ''
                 })
             });
 
@@ -170,6 +172,7 @@ const BankApprovals = () => {
                                 <th>Vendor Details</th>
                                 <th>Bank Account Info</th>
                                 <th>IFSC & Branch</th>
+                                <th>KYC Documents</th>
                                 <th>Status</th>
                                 <th className="BankApprovals-text-right">Actions</th>
                             </tr>
@@ -197,6 +200,36 @@ const BankApprovals = () => {
                                         <td>
                                             <div className="BankApprovals-ifsc-cell">
                                                 <span className="BankApprovals-i-code">{approval.ifscCode}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                                <div style={{ fontSize: '12px' }}>
+                                                    <span style={{ fontWeight: 700, color: '#64748b' }}>PAN: </span>
+                                                    <span style={{ color: approval.panNumber ? '#0f172a' : '#ef4444' }}>
+                                                        {approval.panNumber || 'Not submitted'}
+                                                    </span>
+                                                </div>
+                                                <div style={{ fontSize: '12px' }}>
+                                                    <span style={{ fontWeight: 700, color: '#64748b' }}>Aadhaar: </span>
+                                                    <span style={{ color: approval.aadhaarNumber ? '#0f172a' : '#ef4444' }}>
+                                                        {approval.aadhaarNumber ? `XXXX XXXX ${approval.aadhaarNumber.slice(-4)}` : 'Not submitted'}
+                                                    </span>
+                                                </div>
+                                                <div style={{ display: 'flex', gap: '6px' }}>
+                                                    {approval.panImageUrl && (
+                                                        <a href={approval.panImageUrl} target="_blank" rel="noreferrer"
+                                                            style={{ fontSize: '11px', color: '#1aa79c', fontWeight: 700, textDecoration: 'none' }}>
+                                                            View PAN ↗
+                                                        </a>
+                                                    )}
+                                                    {approval.aadhaarImageUrl && (
+                                                        <a href={approval.aadhaarImageUrl} target="_blank" rel="noreferrer"
+                                                            style={{ fontSize: '11px', color: '#1aa79c', fontWeight: 700, textDecoration: 'none' }}>
+                                                            View Aadhaar ↗
+                                                        </a>
+                                                    )}
+                                                </div>
                                             </div>
                                         </td>
                                         <td>

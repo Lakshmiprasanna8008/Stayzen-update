@@ -158,22 +158,26 @@ export const addProperty = async (propertyData) => {
         });
 
         // 📧 Trigger Email Notification (Requires Firebase "Trigger Email" Extension)
-        await addDoc(collection(db, 'mail'), {
-            to: propertyData.email,
-            message: {
-                subject: `Property Registration: ${propertyData.name} is in Progress`,
-                html: `
-                    <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-                        <h2 style="color: #1aa79c;">Hello ${propertyData.manager},</h2>
-                        <p>Your ${propertyData.type} <strong>"${propertyData.name}"</strong> registration has been received successfully.</p>
-                        <p>Your property is currently in the <strong>Processing Stage</strong> and has been sent to the admin for approval.</p>
-                        <p>We will notify you via email once it is approved. Thank you for choosing StayZen!</p>
-                        <br>
-                        <p>Best regards,<br>The StayZen Team</p>
-                    </div>
-                `,
-            }
-        });
+        try {
+            await addDoc(collection(db, 'mail'), {
+                to: propertyData.email,
+                message: {
+                    subject: `Property Registration: ${propertyData.name} is in Progress`,
+                    html: `
+                        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                            <h2 style="color: #1aa79c;">Hello ${propertyData.manager},</h2>
+                            <p>Your ${propertyData.type} <strong>"${propertyData.name}"</strong> registration has been received successfully.</p>
+                            <p>Your property is currently in the <strong>Processing Stage</strong> and has been sent to the admin for approval.</p>
+                            <p>We will notify you via email once it is approved. Thank you for choosing StayZen!</p>
+                            <br>
+                            <p>Best regards,<br>The StayZen Team</p>
+                        </div>
+                    `,
+                }
+            });
+        } catch (emailError) {
+            console.warn("Email notification failed, but property was saved:", emailError);
+        }
 
         console.log(`✅ Property and Notification registered: ${docRef.id}`);
         return docRef.id;

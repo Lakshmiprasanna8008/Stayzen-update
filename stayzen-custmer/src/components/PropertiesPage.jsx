@@ -230,8 +230,8 @@ export default function PropertiesPage({ userId, setActiveTab }) {
         rentType: 'Monthly',
         postDetails: '',
         noticePeriod: '1 Month',
-        roomConfigurations: [{ type: '1x Sharing', customType: '', count: '', vacancy: '', rentType: 'Monthly', rentAmount: '', advancePayment: '', ac: 'No', images: [], imagePreviews: [] }],
-        bhkAllocations: [{ bhkType: '1BHK', count: '', vacancy: '', pricePerUnit: '', rentType: 'Monthly', advancePayment: '', ac: 'No', images: [], imagePreviews: [] }]
+        roomConfigurations: [{ type: '1x Sharing', customType: '', count: '', vacancy: '', rentType: 'Monthly', rentAmount: '', advancePayment: '', images: [], imagePreviews: [] }],
+        bhkAllocations: [{ bhkType: '1BHK', count: '', vacancy: '', pricePerUnit: '', rentType: 'Monthly', advancePayment: '', images: [], imagePreviews: [] }]
     });
 
     const handlePublishInputChange = (e) => {
@@ -312,18 +312,15 @@ export default function PropertiesPage({ userId, setActiveTab }) {
             dailyRent: property.dailyRent || features.dailyRent || '',
             rentType: 'Monthly',
             postDetails: property.postDetails || '',
-            checkInTime: property.checkInTime || features.checkInTime || '',
-            checkOutTime: property.checkOutTime || features.checkOutTime || '',
             roomConfigurations: (property.roomConfigurations || [{
-                type: (features.roomType && features.roomType !== 'Not Specified' ? features.roomType : null) || property.roomType || (property.type === 'Room' || property.type === 'Hotel' ? 'Single Room' : '1x Sharing'),
+                type: (features.roomType && features.roomType !== 'Not Specified' ? features.roomType : null) || property.roomType || '1x Sharing',
                 customType: '',
                 count: totalUnits || '',
                 vacancy: property.emptyUnits || '',
                 rentType: 'Monthly',
-                rentAmount: features.monthlyRent || (property.rent && property.rent !== '₹0' ? property.rent.replace('₹', '') : '') || '',
-                ac: features.ac || 'No'
-            }]).map(conf => ({ ...conf, ac: conf.ac || 'No', images: conf.images || [], imagePreviews: conf.imagePreviews || [] })),
-            bhkAllocations: (property.bhkAllocations || [{ bhkType: '1BHK', count: '', vacancy: '', pricePerUnit: '', rentType: 'Monthly', ac: 'No' }]).map(alloc => ({ ...alloc, ac: alloc.ac || 'No', images: alloc.images || [], imagePreviews: alloc.imagePreviews || [] }))
+                rentAmount: features.monthlyRent || (property.rent && property.rent !== '₹0' ? property.rent.replace('₹', '') : '') || ''
+            }]).map(conf => ({ ...conf, images: conf.images || [], imagePreviews: conf.imagePreviews || [] })),
+            bhkAllocations: (property.bhkAllocations || [{ bhkType: '1BHK', count: '', vacancy: '', pricePerUnit: '', rentType: 'Monthly' }]).map(alloc => ({ ...alloc, images: alloc.images || [], imagePreviews: alloc.imagePreviews || [] }))
         });
         setIsPublishModalOpen(true);
         setSelectedImages([]);
@@ -356,12 +353,8 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                 return prev;
             }
 
-            // Correctly clone the object inside the array to prevent state mutation
-            list[idx] = {
-                ...list[idx],
-                images: [...currentImages, ...files],
-                imagePreviews: [...currentPreviews, ...files.map(f => URL.createObjectURL(f))]
-            };
+            list[idx].images = [...currentImages, ...files];
+            list[idx].imagePreviews = [...currentPreviews, ...files.map(f => URL.createObjectURL(f))];
 
             return { ...prev, [type === 'bhk' ? 'bhkAllocations' : 'roomConfigurations']: list };
         });
@@ -370,12 +363,8 @@ export default function PropertiesPage({ userId, setActiveTab }) {
     const handleRemoveRowImage = (type, rowIdx, imgIdx) => {
         setPublishDetails(prev => {
             const list = type === 'bhk' ? [...prev.bhkAllocations] : [...prev.roomConfigurations];
-            // Correctly clone the object inside the array to prevent state mutation
-            list[rowIdx] = {
-                ...list[rowIdx],
-                images: (list[rowIdx].images || []).filter((_, i) => i !== imgIdx),
-                imagePreviews: (list[rowIdx].imagePreviews || []).filter((_, i) => i !== imgIdx)
-            };
+            list[rowIdx].images = list[rowIdx].images.filter((_, i) => i !== imgIdx);
+            list[rowIdx].imagePreviews = list[rowIdx].imagePreviews.filter((_, i) => i !== imgIdx);
             return { ...prev, [type === 'bhk' ? 'bhkAllocations' : 'roomConfigurations']: list };
         });
     };
@@ -408,7 +397,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                 pincode: property.address?.pincode || '',
                 googleMapsLink: property.googleMapsLink || ''
             });
-        } else if (property.type === 'Room' || property.type === 'Hotel') {
+        } else if (property.type === 'Room') {
             setRoomDetails({
                 managerName: property.manager || '',
                 roomName: property.name || '',
@@ -443,7 +432,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
     const handleSaveEdit = async () => {
         try {
             const isApt = propertyType === 'Apartment';
-            const isRoom = propertyType === 'Room' || propertyType === 'Hotel';
+            const isRoom = propertyType === 'Room';
             const details = isApt ? apartmentDetails : (isRoom ? roomDetails : pgDetails);
 
             const updatedData = {
@@ -473,6 +462,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                     roomType: editingProperty?.features?.roomType || 'Standard'
                 } : {
                     pgType: details.pgType,
+                    roomType: editingProperty?.features?.roomType || '1x Sharing',
                     ac: details.isProvidingAC
                 })
             };
@@ -975,30 +965,29 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                             Edit
                                         </button>
                                         <button
-                                            className={`pp-btn-filled ${(property.editStatus === 'Pending Approval' || (property.status !== 'Approved' && bankStatus !== 'Not Submitted' && bankStatus !== 'Pending')) ? 'disabled' : ''}`}
-                                            disabled={property.editStatus === 'Pending Approval' || (property.status !== 'Approved' && bankStatus !== 'Not Submitted' && bankStatus !== 'Pending')}
+                                            className={`pp-btn-filled ${(property.editStatus === 'Pending Approval' || property.status !== 'Approved' || bankStatus !== 'Linked') ? 'disabled' : ''}`}
+                                            disabled={property.editStatus === 'Pending Approval' || property.status !== 'Approved' || bankStatus !== 'Linked'}
                                             onClick={() => {
-                                                if (bankStatus === 'Not Submitted' || bankStatus === 'Pending') {
+                                                if (bankStatus !== 'Linked') {
                                                     setActiveTab('bank');
                                                 } else {
                                                     handlePublishClick(property);
                                                 }
                                             }}
                                         >
-                                            {property.editStatus === 'Pending Approval' ? 'Edit Pending' : 
-                                             (bankStatus === 'Pending' ? 'Verifying Bank' : 
-                                              (bankStatus === 'Not Submitted' ? (
-                                                  <>
-                                                      <IoCashOutline size={18} />
-                                                      Bank Required
-                                                  </>
-                                              ) :
-                                               (property.status === 'Processing' ? 'Under Review' : 
+                                            {property.editStatus === 'Pending Approval' ? 'Edit Pending' :
+                                             (property.status === 'Processing' ? 'Under Review' :
+                                              (bankStatus === 'Linked' ?
                                                <>
                                                    <IoCloudUploadOutline size={18} />
                                                    Publish Post
-                                               </>
-                                               )))}
+                                               </> :
+                                               (bankStatus === 'Processing' || bankStatus === 'KYC Submitted' || bankStatus === 'Pending' ?
+                                                'Verifying Bank' :
+                                                <><IoCashOutline size={18} />Bank Required</>
+                                               )
+                                              )
+                                             )}
                                         </button>
                                         <button
                                             className="pp-btn-outline pp-btn-residents"
@@ -1103,21 +1092,21 @@ export default function PropertiesPage({ userId, setActiveTab }) {
 
                                         <div className="pp-form-grid">
                                             <div className="pp-form-group">
-                                                <label>{propertyType === 'Apartment' ? 'Manager Name' : (propertyType === 'Room' || propertyType === 'Hotel' ? 'Hotel Manager Name' : 'PG Warden Name')} <span style={{ color: '#ef4444' }}>*</span></label>
+                                                <label>{propertyType === 'Apartment' ? 'Manager Name' : 'PG Warden Name'} <span style={{ color: '#ef4444' }}>*</span></label>
                                                 <input
                                                     type="text"
                                                     name="managerName"
-                                                    value={propertyType === 'Apartment' ? apartmentDetails.managerName : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.managerName : pgDetails.managerName)}
+                                                    value={propertyType === 'Apartment' ? apartmentDetails.managerName : pgDetails.managerName}
                                                     onChange={handleInputChange}
                                                     className="pp-form-input"
                                                 />
                                             </div>
                                             <div className="pp-form-group">
-                                                <label>{propertyType === 'Apartment' ? 'Apartment Name' : (propertyType === 'Room' || propertyType === 'Hotel' ? 'Hotel Name' : 'PG Name')} <span style={{ color: '#ef4444' }}>*</span></label>
+                                                <label>{propertyType === 'Apartment' ? 'Apartment Name' : 'PG Name'} <span style={{ color: '#ef4444' }}>*</span></label>
                                                 <input
                                                     type="text"
-                                                    name={propertyType === 'Apartment' ? "apartmentName" : (propertyType === 'Room' || propertyType === 'Hotel' ? "roomName" : "pgName")}
-                                                    value={propertyType === 'Apartment' ? apartmentDetails.apartmentName : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.roomName : pgDetails.pgName)}
+                                                    name={propertyType === 'Apartment' ? "apartmentName" : "pgName"}
+                                                    value={propertyType === 'Apartment' ? apartmentDetails.apartmentName : pgDetails.pgName}
                                                     onChange={handleInputChange}
                                                     className="pp-form-input"
                                                 />
@@ -1130,7 +1119,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                 <input
                                                     type="text"
                                                     name="contactNumber"
-                                                    value={propertyType === 'Apartment' ? apartmentDetails.contactNumber : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.contactNumber : pgDetails.contactNumber)}
+                                                    value={propertyType === 'Apartment' ? apartmentDetails.contactNumber : pgDetails.contactNumber}
                                                     onChange={handleInputChange}
                                                     className="pp-form-input"
                                                 />
@@ -1140,7 +1129,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                 <input
                                                     type="email"
                                                     name="email"
-                                                    value={propertyType === 'Apartment' ? apartmentDetails.email : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.email : pgDetails.email)}
+                                                    value={propertyType === 'Apartment' ? apartmentDetails.email : pgDetails.email}
                                                     onChange={handleInputChange}
                                                     className="pp-form-input"
                                                 />
@@ -1153,28 +1142,24 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                 <input
                                                     type="number"
                                                     name={propertyType === 'Apartment' ? "totalFlats" : "totalRooms"}
-                                                    value={propertyType === 'Apartment' ? apartmentDetails.totalFlats : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.totalRooms : pgDetails.totalRooms)}
+                                                    value={propertyType === 'Apartment' ? apartmentDetails.totalFlats : pgDetails.totalRooms}
                                                     onChange={handleInputChange}
                                                     className="pp-form-input"
                                                 />
                                             </div>
-
-                                            {propertyType === 'PGs' && (
-                                                <div className="pp-form-group">
-                                                    <label>AC Available <span style={{ color: '#ef4444' }}>*</span></label>
-                                                    <select
-                                                        name="isProvidingAC"
-                                                        value={pgDetails.isProvidingAC}
-                                                        onChange={handleInputChange}
-                                                        className="pp-form-select"
-                                                    >
-                                                        <option value="">Select Status</option>
-                                                        <option value="Yes">Yes</option>
-                                                        <option value="No">No</option>
-                                                        <option value="Both">Both</option>
-                                                    </select>
-                                                </div>
-                                            )}
+                                            <div className="pp-form-group">
+                                                <label>{propertyType === 'Apartment' ? 'Lift Available' : 'AC Available'} <span style={{ color: '#ef4444' }}>*</span></label>
+                                                <select
+                                                    name={propertyType === 'Apartment' ? "liftAvailable" : "isProvidingAC"}
+                                                    value={propertyType === 'Apartment' ? apartmentDetails.liftAvailable : pgDetails.isProvidingAC}
+                                                    onChange={handleInputChange}
+                                                    className="pp-form-select"
+                                                >
+                                                    <option value="">Select Status</option>
+                                                    <option value="Yes">Yes</option>
+                                                    <option value="No">No</option>
+                                                </select>
+                                            </div>
                                         </div>
 
                                         {propertyType === 'PGs' && (
@@ -1191,6 +1176,18 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                         <option value="Boys PG">Boys PG</option>
                                                         <option value="Girls PG">Girls PG</option>
                                                         <option value="Co-Living">Co-Living</option>
+                                                    </select>
+                                                </div>
+                                                <div className="pp-form-group">
+                                                    <label>LIFT AVAILABLE</label>
+                                                    <select
+                                                        name="liftAvailable"
+                                                        value={pgDetails.liftAvailable || 'No'}
+                                                        onChange={handleInputChange}
+                                                        className="pp-form-select"
+                                                    >
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -1212,7 +1209,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                     type="text"
                                                     name="googleMapsLink"
                                                     placeholder="Paste Google Maps link or type area name..."
-                                                    value={propertyType === 'Apartment' ? apartmentDetails.googleMapsLink : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.googleMapsLink : pgDetails.googleMapsLink)}
+                                                    value={propertyType === 'Apartment' ? apartmentDetails.googleMapsLink : pgDetails.googleMapsLink}
                                                     onChange={handleInputChange}
                                                     className="pp-form-input"
                                                 />
@@ -1233,11 +1230,11 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                         <div className="pp-form-grid">
                                             <div className="pp-form-group">
                                                 <label>City</label>
-                                                <input type="text" name="city" value={propertyType === 'Apartment' ? apartmentDetails.city : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.city : pgDetails.city)} onChange={handleInputChange} className="pp-form-input" />
+                                                <input type="text" name="city" value={propertyType === 'Apartment' ? apartmentDetails.city : pgDetails.city} onChange={handleInputChange} className="pp-form-input" />
                                             </div>
                                             <div className="pp-form-group">
                                                 <label>State</label>
-                                                <input type="text" name="state" value={propertyType === 'Apartment' ? apartmentDetails.state : (propertyType === 'Room' || propertyType === 'Hotel' ? roomDetails.state : pgDetails.state)} onChange={handleInputChange} className="pp-form-input" />
+                                                <input type="text" name="state" value={propertyType === 'Apartment' ? apartmentDetails.state : pgDetails.state} onChange={handleInputChange} className="pp-form-input" />
                                             </div>
                                         </div>
                                     </div>
@@ -1285,11 +1282,11 @@ export default function PropertiesPage({ userId, setActiveTab }) {
 
                                 <div className="pp-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                                     <div className="pp-form-group">
-                                        <label>{publishDetails.propertyType === 'Apartment' ? 'Property Manager Name' : (publishDetails.propertyType === 'Room' || publishDetails.propertyType === 'Hotel' ? 'Hotel Manager Name' : 'PG Wardens Name')}</label>
+                                        <label>{publishDetails.propertyType === 'Apartment' ? 'Property Manager Name' : (publishDetails.propertyType === 'Room' ? 'Hotel Manager Name' : 'PG Wardens Name')}</label>
                                         <input type="text" name="managerName" value={publishDetails.managerName} readOnly className="pp-form-input locked" />
                                     </div>
                                     <div className="pp-form-group">
-                                        <label>{publishDetails.propertyType === 'Apartment' ? 'Apartment Name' : (publishDetails.propertyType === 'Room' || publishDetails.propertyType === 'Hotel' ? 'Hotel Name' : 'PG Name')}</label>
+                                        <label>{publishDetails.propertyType === 'Apartment' ? 'Apartment Name' : (publishDetails.propertyType === 'Room' ? 'Hotel Name' : 'PG Name')}</label>
                                         <input type="text" name="propertyName" value={publishDetails.propertyName} readOnly className="pp-form-input locked" />
                                     </div>
                                 </div>
@@ -1305,251 +1302,175 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                     </div>
                                 </div>
 
-
-
                                 {/* Section 2: Specifications */}
                                 <div className="pp-modal-section-title">
                                     <IoListOutline size={16} />
                                     Property Specifications
                                 </div>
-                                {publishDetails.propertyType === 'Room' || publishDetails.propertyType === 'Hotel' ? (
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                                        <div className="pp-form-grid" style={{ marginBottom: '12px' }}>
-                                            <div className="pp-form-group">
-                                                <label>Total Rooms <span style={{ color: '#ef4444' }}>*</span></label>
-                                                <input
-                                                    type="number"
-                                                    name="totalUnits"
-                                                    value={publishDetails.totalUnits}
-                                                    onChange={handlePublishInputChange}
-                                                    className={`pp-form-input ${errorFields.includes('totalUnits') ? 'error' : ''}`}
-                                                    placeholder="Total rooms in building"
-                                                />
-                                            </div>
-                                            <div className="pp-form-group">
-                                                <label>Number of Empty Rooms <span style={{ color: '#ef4444' }}>*</span></label>
-                                                <input
-                                                    type="number"
-                                                    name="emptyUnits"
-                                                    value={publishDetails.emptyUnits}
-                                                    onChange={handlePublishInputChange}
-                                                    className={`pp-form-input ${errorFields.includes('emptyUnits') ? 'error' : ''}`}
-                                                    placeholder="Available rooms"
-                                                />
-                                            </div>
-                                        </div>
 
-                                        <div style={{ background: '#f8fafc', padding: '20px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                                                <label style={{ fontSize: '14px', fontWeight: '600', color: '#1e293b', margin: 0 }}>HOTEL ROOMS CONFIGURATION <span style={{ color: '#ef4444' }}>*</span></label>
+                                {publishDetails.propertyType === 'Room' ? (
+                                    <div className="pp-form-grid">
+                                        <div className="pp-form-group">
+                                            <label>ROOM TYPE <span style={{ color: '#ef4444' }}>*</span></label>
+                                            <select name="roomType" value={publishDetails.roomType} onChange={handlePublishInputChange} className={`pp-form-select ${errorFields.includes('roomType') ? 'error' : ''}`}>
+                                                <option value="1 bed">1 bed</option>
+                                                <option value="2 bed">2 bed</option>
+                                                <option value="3 bed">3 bed</option>
+                                                <option value="Custom">Custom</option>
+                                            </select>
+                                            {publishDetails.roomType === 'Custom' && (
+                                                <input
+                                                    type="text"
+                                                    name="customRoomType"
+                                                    value={publishDetails.customRoomType}
+                                                    onChange={handlePublishInputChange}
+                                                    className={`pp-form-input ${errorFields.includes('customRoomType') ? 'error' : ''}`}
+                                                    placeholder="Enter custom room type"
+                                                    style={{ marginTop: '10px' }}
+                                                />
+                                            )}
+                                        </div>
+                                        <div className="pp-form-group">
+                                            <label>Available Rooms <span style={{ color: '#ef4444' }}>*</span></label>
+                                            <input
+                                                type="number"
+                                                name="emptyUnits"
+                                                value={publishDetails.emptyUnits}
+                                                onChange={handlePublishInputChange}
+                                                className={`pp-form-input ${errorFields.includes('emptyUnits') ? 'error' : ''}`}
+                                                placeholder="Total available rooms"
+                                            />
+                                        </div>
+                                        <div className="pp-form-group">
+                                            <label>PAYMENT MODE <span style={{ color: '#ef4444' }}>*</span></label>
+                                            <select name="rentType" value={publishDetails.rentType} onChange={handlePublishInputChange} className="pp-form-select">
+                                                <option value="Daywise">Daywise Rent</option>
+                                                <option value="Weekly">Weekly Rent</option>
+                                                <option value="Monthly">Monthly Rent</option>
+                                            </select>
+                                        </div>
+                                        {publishDetails.rentType === 'Monthly' ? (
+                                            <>
+                                                <div className="pp-form-group">
+                                                    <label>MONTHLY RENT (₹) <span style={{ color: '#ef4444' }}>*</span></label>
+                                                    <input
+                                                        type="text"
+                                                        name="monthlyRent"
+                                                        value={publishDetails.monthlyRent}
+                                                        onChange={handlePublishInputChange}
+                                                        className={`pp-form-input ${errorFields.includes('monthlyRent') ? 'error' : ''}`}
+                                                        placeholder="e.g. 15000"
+                                                    />
+                                                </div>
+                                                <div className="pp-form-group">
+                                                    <label>Advance Rent (Optional)</label>
+                                                    <input
+                                                        type="text"
+                                                        name="advancePayment"
+                                                        value={publishDetails.advancePayment}
+                                                        onChange={handlePublishInputChange}
+                                                        className="pp-form-input"
+                                                        placeholder="e.g. ₹2000"
+                                                    />
+                                                </div>
+                                            </>
+                                        ) : publishDetails.rentType === 'Weekly' ? (
+                                            <>
+                                                <div className="pp-form-group">
+                                                    <label>WEEKLY RENT (₹) <span style={{ color: '#ef4444' }}>*</span></label>
+                                                    <input
+                                                        type="text"
+                                                        name="weeklyRent"
+                                                        value={publishDetails.weeklyRent}
+                                                        onChange={handlePublishInputChange}
+                                                        className={`pp-form-input ${errorFields.includes('weeklyRent') ? 'error' : ''}`}
+                                                        placeholder="e.g. 5000"
+                                                    />
+                                                </div>
+                                                <div className="pp-form-group">
+                                                    <label>Advance Rent (Optional)</label>
+                                                    <input
+                                                        type="text"
+                                                        name="advancePayment"
+                                                        value={publishDetails.advancePayment}
+                                                        onChange={handlePublishInputChange}
+                                                        className="pp-form-input"
+                                                        placeholder="e.g. ₹1000"
+                                                    />
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <div className="pp-form-group">
+                                                    <label>PER DAY RENT (₹) <span style={{ color: '#ef4444' }}>*</span></label>
+                                                    <input
+                                                        type="text"
+                                                        name="dailyRent"
+                                                        value={publishDetails.dailyRent}
+                                                        onChange={handlePublishInputChange}
+                                                        className={`pp-form-input ${errorFields.includes('dailyRent') ? 'error' : ''}`}
+                                                        placeholder="e.g. 1000"
+                                                    />
+                                                </div>
+                                                <div className="pp-form-group">
+                                                    <label>Advance Rent (Optional)</label>
+                                                    <input
+                                                        type="text"
+                                                        name="advancePayment"
+                                                        value={publishDetails.advancePayment}
+                                                        onChange={handlePublishInputChange}
+                                                        className="pp-form-input"
+                                                        placeholder="e.g. ₹2000"
+                                                    />
+                                                </div>
+                                            </>
+                                        )}
+                                        {/* Image Upload for Room Type */}
+                                        <div style={{ background: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px dashed #cbd5e1', gridColumn: 'span 2', marginTop: '10px' }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                                                <label style={{ fontSize: '14px', fontWeight: '600', color: '#1e293b' }}>
+                                                    <IoImageOutline size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} />
+                                                    PROPERTY IMAGES (MIN 1) <span style={{ color: '#ef4444' }}>*</span>
+                                                </label>
                                                 <button
                                                     type="button"
-                                                    className="pp-btn-outline"
-                                                    style={{ padding: '6px 12px', fontSize: '12px', height: 'auto' }}
-                                                    onClick={() => {
-                                                        setPublishDetails(prev => ({
-                                                            ...prev,
-                                                            roomConfigurations: [...prev.roomConfigurations, { type: 'Single Room', customType: '', count: '', vacancy: '', rentType: 'Monthly', rentAmount: '', advancePayment: '', ac: 'No', images: [], imagePreviews: [] }]
-                                                        }));
-                                                    }}
+                                                    onClick={() => imageInputRef.current?.click()}
+                                                    style={{ background: 'var(--pp-primary)', color: 'white', border: 'none', borderRadius: '6px', padding: '6px 12px', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                                                 >
-                                                    <IoAddOutline size={16} style={{ marginRight: '4px' }} /> Add Type
+                                                    <IoAddOutline size={16} /> Upload Images
                                                 </button>
+                                                <input
+                                                    type="file"
+                                                    ref={imageInputRef}
+                                                    multiple
+                                                    accept="image/*"
+                                                    style={{ display: 'none' }}
+                                                    onChange={handleImageChange}
+                                                />
                                             </div>
 
-                                            {/* Check-In and Check-Out Time Inputs for Hotel */}
-                                            <div className="pp-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px', background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                                                <div className="pp-form-group">
-                                                    <label style={{ fontSize: '11px', fontWeight: '700', color: '#475569', display: 'block', marginBottom: '6px' }}>CHECK-IN TIME <span style={{ color: '#ef4444' }}>*</span></label>
-                                                    <input type="time" name="checkInTime" value={publishDetails.checkInTime || ''} onChange={handlePublishInputChange} className="pp-form-input" style={{ width: '100%' }} />
-                                                </div>
-                                                <div className="pp-form-group">
-                                                    <label style={{ fontSize: '11px', fontWeight: '700', color: '#475569', display: 'block', marginBottom: '6px' }}>CHECK-OUT TIME <span style={{ color: '#ef4444' }}>*</span></label>
-                                                    <input type="time" name="checkOutTime" value={publishDetails.checkOutTime || ''} onChange={handlePublishInputChange} className="pp-form-input" style={{ width: '100%' }} />
-                                                </div>
-                                            </div>
-
-                                            {publishDetails.roomConfigurations.map((conf, idx) => {
-                                                const rowInputRef = React.createRef();
-                                                return (
-                                                    <div key={idx} className="pp-allocation-row">
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>ROOM TYPE</label>
-                                                                <select
-                                                                    value={conf.type}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].type = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-select"
-                                                                    style={{ fontSize: '13px' }}
-                                                                >
-                                                                    <option value="Single Room">Single Room</option>
-                                                                    <option value="Double Room">Double Room</option>
-                                                                    <option value="Triple Room">Triple Room</option>
-                                                                    <option value="Deluxe Room">Deluxe Room</option>
-                                                                    <option value="Suite">Suite</option>
-                                                                    <option value="Custom">Custom</option>
-                                                                </select>
-                                                                {conf.type === 'Custom' && (
-                                                                    <input
-                                                                        type="text"
-                                                                        value={conf.customType}
-                                                                        onChange={(e) => {
-                                                                            const newConfs = [...publishDetails.roomConfigurations];
-                                                                            newConfs[idx].customType = e.target.value;
-                                                                            setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                        }}
-                                                                        className="pp-form-input"
-                                                                        placeholder="e.g. Executive Suit"
-                                                                        style={{ marginTop: '5px', fontSize: '13px' }}
-                                                                    />
-                                                                )}
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>PAY TYPE</label>
-                                                                <select
-                                                                    value={conf.rentType}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].rentType = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-select"
-                                                                    style={{ fontSize: '13px' }}
-                                                                >
-                                                                    <option value="Monthly">Monthly</option>
-                                                                    <option value="Weekly">Weekly</option>
-                                                                    <option value="Daily">Daily</option>
-                                                                </select>
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>ROOMS</label>
-                                                                <input
-                                                                    type="number"
-                                                                    value={conf.count}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].count = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-input"
-                                                                    placeholder="Total"
-                                                                    style={{ fontSize: '13px' }}
-                                                                />
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>VACANT</label>
-                                                                <input
-                                                                    type="number"
-                                                                    value={conf.vacancy}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].vacancy = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-input"
-                                                                    placeholder="Vacant"
-                                                                    style={{ fontSize: '13px' }}
-                                                                />
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>AMOUNT (₹)</label>
-                                                                <input
-                                                                    type="text"
-                                                                    value={conf.rentAmount}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].rentAmount = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-input"
-                                                                    placeholder="Rent"
-                                                                    style={{ fontSize: '13px' }}
-                                                                />
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>ADVANCE (₹)</label>
-                                                                <input
-                                                                    type="text"
-                                                                    value={conf.advancePayment}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].advancePayment = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-input"
-                                                                    placeholder="Advance"
-                                                                    style={{ fontSize: '13px' }}
-                                                                />
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>AC</label>
-                                                                <select
-                                                                    value={conf.ac || 'No'}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].ac = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-select"
-                                                                    style={{ fontSize: '13px' }}
-                                                                >
-                                                                    <option value="Yes">Yes</option>
-                                                                    <option value="No">No</option>
-                                                                </select>
-                                                            </div>
+                                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', gap: '10px' }}>
+                                                {imagePreviews.map((url, idx) => (
+                                                    <div key={idx} style={{ position: 'relative', height: '80px', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+                                                        <img src={url} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                                         <button
                                                             type="button"
-                                                            className="pp-btn-danger"
                                                             onClick={() => {
-                                                                const newConfs = publishDetails.roomConfigurations.filter((_, i) => i !== idx);
-                                                                setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
+                                                                setSelectedImages(prev => prev.filter((_, i) => i !== idx));
+                                                                setImagePreviews(prev => prev.filter((_, i) => i !== idx));
                                                             }}
+                                                            style={{ position: 'absolute', top: '4px', right: '4px', background: 'rgba(239, 68, 68, 0.9)', color: 'white', border: 'none', borderRadius: '4px', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                                                         >
-                                                            <IoTrashOutline size={16} />
+                                                            <IoCloseOutline size={14} />
                                                         </button>
-
-                                                    {/* Images for this Hotel room type */}
-                                                    <div style={{ gridColumn: '1 / -1', background: '#f8fafc', padding: '12px', borderRadius: '8px', border: '1px dashed #cbd5e1', marginTop: '12px' }}>
-                                                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                                            <span style={{ fontSize: '11px', fontWeight: '600', color: '#64748b' }}>IMAGES FOR {conf.type === 'Custom' ? conf.customType : conf.type}</span>
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => rowInputRef.current?.click()}
-                                                                style={{ background: 'var(--pp-primary)', color: 'white', border: 'none', borderRadius: '4px', padding: '4px 8px', fontSize: '11px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
-                                                            >
-                                                                <IoImageOutline size={12} /> Add Images
-                                                            </button>
-                                                            <input
-                                                                type="file"
-                                                                ref={rowInputRef}
-                                                                multiple
-                                                                accept="image/*"
-                                                                style={{ display: 'none' }}
-                                                                onChange={(e) => handleRowImageChange(e, 'pg', idx)}
-                                                            />
-                                                        </div>
-
-                                                        <div style={{ display: 'flex', gap: '8px', overflowX: 'auto' }}>
-                                                            {conf.imagePreviews?.map((url, imgIdx) => (
-                                                                <div key={imgIdx} style={{ position: 'relative', flex: '0 0 60px', height: '60px', borderRadius: '6px', overflow: 'hidden', border: '1px solid #e2e8f0' }}>
-                                                                    <img src={url} alt="Room" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                                                    <button
-                                                                        type="button"
-                                                                        onClick={() => handleRemoveRowImage('pg', idx, imgIdx)}
-                                                                        style={{ position: 'absolute', top: '2px', right: '2px', background: 'rgba(239, 68, 68, 0.8)', color: 'white', border: 'none', borderRadius: '2px', width: '16px', height: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-                                                                    >
-                                                                        <IoCloseOutline size={10} />
-                                                                    </button>
-                                                                </div>
-                                                            ))}
-                                                        </div>
                                                     </div>
-                                                </div>
-                                            );
-                                        })}
+                                                ))}
+                                                {imagePreviews.length === 0 && (
+                                                    <div style={{ gridColumn: 'span 10', padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '13px', background: 'rgba(255,255,255,0.5)', borderRadius: '8px' }}>
+                                                        No images uploaded yet. Click "Upload Images" to add.
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
                                 ) : publishDetails.propertyType === 'Apartment' ? (
@@ -1589,7 +1510,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                     onClick={() => {
                                                         setPublishDetails(prev => ({
                                                             ...prev,
-                                                            bhkAllocations: [...prev.bhkAllocations, { bhkType: '1BHK', count: '', pricePerUnit: '', rentType: 'Monthly', advancePayment: '', ac: 'No', images: [], imagePreviews: [] }]
+                                                            bhkAllocations: [...prev.bhkAllocations, { bhkType: '1BHK', count: '', pricePerUnit: '', rentType: 'Monthly', advancePayment: '', images: [], imagePreviews: [] }]
                                                         }));
                                                     }}
                                                 >
@@ -1698,22 +1619,6 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                                     placeholder="Advance"
                                                                     style={{ fontSize: '13px' }}
                                                                 />
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '600', display: 'block', marginBottom: '6px' }}>AC</label>
-                                                                <select
-                                                                    value={alloc.ac || 'No'}
-                                                                    onChange={(e) => {
-                                                                        const newAllocs = [...publishDetails.bhkAllocations];
-                                                                        newAllocs[idx].ac = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, bhkAllocations: newAllocs }));
-                                                                    }}
-                                                                    className="pp-form-select"
-                                                                    style={{ fontSize: '13px' }}
-                                                                >
-                                                                    <option value="Yes">Yes</option>
-                                                                    <option value="No">No</option>
-                                                                </select>
                                                             </div>
                                                         <button
                                                             type="button"
@@ -1829,7 +1734,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                     onClick={() => {
                                                         setPublishDetails(prev => ({
                                                             ...prev,
-                                                            roomConfigurations: [...prev.roomConfigurations, { type: '1x Sharing', customType: '', count: '', rentType: 'Monthly', rentAmount: '', advancePayment: '', ac: 'No', images: [], imagePreviews: [] }]
+                                                            roomConfigurations: [...prev.roomConfigurations, { type: '1x Sharing', customType: '', count: '', rentType: 'Monthly', rentAmount: '', advancePayment: '', images: [], imagePreviews: [] }]
                                                         }));
                                                     }}
                                                 >
@@ -1944,21 +1849,6 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                                     className="pp-form-input"
                                                                     placeholder="Advance"
                                                                 />
-                                                            </div>
-                                                            <div>
-                                                                <label style={{ fontSize: '10px', color: '#64748b', marginBottom: '4px' }}>AC</label>
-                                                                <select
-                                                                    value={conf.ac || 'No'}
-                                                                    onChange={(e) => {
-                                                                        const newConfs = [...publishDetails.roomConfigurations];
-                                                                        newConfs[idx].ac = e.target.value;
-                                                                        setPublishDetails(prev => ({ ...prev, roomConfigurations: newConfs }));
-                                                                    }}
-                                                                    className="pp-form-select"
-                                                                >
-                                                                    <option value="Yes">Yes</option>
-                                                                    <option value="No">No</option>
-                                                                </select>
                                                             </div>
                                                         <button
                                                             type="button"
@@ -2107,7 +1997,6 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                             <select name="isProvidingAC" value={publishDetails.isProvidingAC} onChange={handlePublishInputChange} className="pp-form-select">
                                                 <option value="Yes">Yes</option>
                                                 <option value="No">No</option>
-                                                <option value="Both">Both</option>
                                             </select>
                                         </div>
                                         <div className="pp-form-group">
@@ -2231,7 +2120,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                     if (!publishDetails.postDetails) errors.push('postDetails');
 
                                     const isPG = publishDetails.propertyType.toUpperCase().includes('PG') || publishDetails.propertyType.toLowerCase().includes('hostel');
-                                    const isRoom = publishDetails.propertyType === 'Room' || publishDetails.propertyType === 'Hotel';
+                                    const isRoom = publishDetails.propertyType === 'Room';
                                     const isApartment = publishDetails.propertyType === 'Apartment';
 
                                     if (isApartment) {
@@ -2252,21 +2141,13 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                         if (!publishDetails.emptyUnits) errors.push('emptyUnits');
                                         if (publishDetails.unitType === 'Custom' && !publishDetails.customUnitType) errors.push('customUnitType');
                                     } else if (isRoom) {
-                                        if (!publishDetails.totalUnits) errors.push('totalUnits');
+                                        if (publishDetails.rentType === 'Monthly' && !publishDetails.monthlyRent) errors.push('monthlyRent');
+                                        if (publishDetails.rentType === 'Weekly' && !publishDetails.weeklyRent) errors.push('weeklyRent');
+                                        if (!publishDetails.dailyRent && !publishDetails.monthlyRent && !publishDetails.weeklyRent) errors.push('dailyRent');
+
+                                        if (!publishDetails.advancePayment) errors.push('advancePayment');
                                         if (!publishDetails.emptyUnits) errors.push('emptyUnits');
-
-                                        // Validate room configurations
-                                        const configTotal = publishDetails.roomConfigurations.reduce((acc, c) => acc + (Number(c.count) || 0), 0);
-                                        if (configTotal > Number(publishDetails.totalUnits)) {
-                                            alert(`Total configured rooms (${configTotal}) exceeds total property units (${publishDetails.totalUnits})`);
-                                            return;
-                                        }
-
-                                        const hasEmptyConfig = publishDetails.roomConfigurations.some(c => !c.count || !c.rentAmount || !c.advancePayment || (c.type === 'Custom' && !c.customType));
-                                        if (hasEmptyConfig) {
-                                            alert("Please complete all room configuration details (Room Type, Count, Rent Amount, and Advance Payment)");
-                                            return;
-                                        }
+                                        if (publishDetails.roomType === 'Custom' && !publishDetails.customRoomType) errors.push('customRoomType');
 
                                         // Safety fallbacks for Rooms
                                         publishDetails.monthlyRent = publishDetails.monthlyRent || '';
@@ -2300,7 +2181,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                     let totalImagesFound = 0;
                                     if (isApartment) {
                                         totalImagesFound = publishDetails.bhkAllocations.reduce((acc, a) => acc + (a.images?.length || 0), 0);
-                                    } else if (isPG || isRoom) {
+                                    } else if (isPG) {
                                         totalImagesFound = publishDetails.roomConfigurations.reduce((acc, c) => acc + (c.images?.length || 0), 0);
                                     } else {
                                         totalImagesFound = selectedImages.length;
@@ -2343,7 +2224,7 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                     finalBhkAllocations[i].imageUrls = urls.filter(u => u != null);
                                                 }
                                             }
-                                        } else if (isPG || isRoom) {
+                                        } else if (isPG) {
                                             for (let i = 0; i < finalRoomConfigurations.length; i++) {
                                                 const config = finalRoomConfigurations[i];
                                                 if (config.images && config.images.length > 0) {
@@ -2388,27 +2269,15 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                             ownerId: userId || auth.currentUser?.uid || null,
                                             publishedAt: new Date().toISOString(),
                                             unitType: publishDetails.unitType === 'Custom' ? publishDetails.customUnitType : publishDetails.unitType,
-                                            roomType: (isPG || isRoom) ?
+                                            roomType: isPG ?
                                                 cleanRoomConfigurations.map(c => `${c.count}x ${c.type === 'Custom' ? c.customType : c.type} (${c.rentAmount}/${c.rentType === 'Monthly' ? 'mo' : (c.rentType === 'Weekly' ? 'wk' : 'day')})`).join(', ') :
-                                                null,
-                                            roomConfigurations: (isPG || isRoom) ? cleanRoomConfigurations : null,
+                                                (isRoom ? (publishDetails.roomType === 'Custom' ? publishDetails.customRoomType : publishDetails.roomType) : null),
+                                            roomConfigurations: isPG ? cleanRoomConfigurations : null,
                                             bhkAllocations: isApartment ? cleanBhkAllocations : null,
                                             // Ensure backward compatibility or clear legacy fields
-                                            monthlyRent: ((isPG || isRoom) ? (cleanRoomConfigurations[0]?.rentType === 'Monthly' ? cleanRoomConfigurations[0]?.rentAmount : '') : (isApartment ? (cleanBhkAllocations[0]?.rentType === 'Monthly' ? cleanBhkAllocations[0]?.pricePerUnit : '') : publishDetails.monthlyRent)) || '',
-                                            dailyRent: ((isPG || isRoom) ? (cleanRoomConfigurations[0]?.rentType === 'Daily' ? cleanRoomConfigurations[0]?.rentAmount : '') : (isApartment ? (cleanBhkAllocations[0]?.rentType === 'Daily' ? cleanBhkAllocations[0]?.pricePerUnit : '') : publishDetails.dailyRent)) || '',
-                                            weeklyRent: ((isPG || isRoom) ? (cleanRoomConfigurations[0]?.rentType === 'Weekly' ? cleanRoomConfigurations[0]?.rentAmount : '') : (isApartment ? (cleanBhkAllocations[0]?.rentType === 'Weekly' ? cleanBhkAllocations[0]?.pricePerUnit : '') : publishDetails.weeklyRent)) || '',
-                                            features: isApartment ? {} : (isRoom ? {
-                                                roomType: selectedProperty.features?.roomType || 'Standard',
-                                                checkInTime: publishDetails.checkInTime || '',
-                                                checkOutTime: publishDetails.checkOutTime || ''
-                                            } : {
-                                                pgType: publishDetails.unitType || selectedProperty.features?.pgType || '',
-                                                ac: publishDetails.isProvidingAC || selectedProperty.features?.ac || 'No'
-                                            }),
-                                            ...(isRoom ? {
-                                                checkInTime: publishDetails.checkInTime || '',
-                                                checkOutTime: publishDetails.checkOutTime || ''
-                                            } : {})
+                                            monthlyRent: (isPG ? (cleanRoomConfigurations[0]?.rentType === 'Monthly' ? cleanRoomConfigurations[0]?.rentAmount : '') : (isApartment ? (cleanBhkAllocations[0]?.rentType === 'Monthly' ? cleanBhkAllocations[0]?.pricePerUnit : '') : publishDetails.monthlyRent)) || '',
+                                            dailyRent: (isPG ? (cleanRoomConfigurations[0]?.rentType === 'Daily' ? cleanRoomConfigurations[0]?.rentAmount : '') : (isApartment ? (cleanBhkAllocations[0]?.rentType === 'Daily' ? cleanBhkAllocations[0]?.pricePerUnit : '') : publishDetails.dailyRent)) || '',
+                                            weeklyRent: (isPG ? (cleanRoomConfigurations[0]?.rentType === 'Weekly' ? cleanRoomConfigurations[0]?.rentAmount : '') : (isApartment ? (cleanBhkAllocations[0]?.rentType === 'Weekly' ? cleanBhkAllocations[0]?.pricePerUnit : '') : publishDetails.weeklyRent)) || ''
                                         });
 
                                         // Successfully published post
@@ -2596,7 +2465,6 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                         <th style={{ padding: '6px 0' }}>Total</th>
                                                         <th style={{ padding: '6px 0' }}>Vacant</th>
                                                         <th style={{ padding: '6px 0' }}>Rent</th>
-                                                        <th style={{ padding: '6px 0' }}>AC</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -2607,7 +2475,6 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                                 <td style={{ padding: '8px 0' }}>{b.count}</td>
                                                                 <td style={{ padding: '8px 0', color: Number(b.vacancy) > 0 ? '#10b981' : '#ef4444' }}>{b.vacancy || 0}</td>
                                                                 <td style={{ padding: '8px 0' }}>₹{b.pricePerUnit}</td>
-                                                                <td style={{ padding: '8px 0' }}>{b.ac || 'No'}</td>
                                                             </tr>
                                                         )) : 
                                                         viewingProperty.roomConfigurations?.map((r, i) => (
@@ -2616,7 +2483,6 @@ export default function PropertiesPage({ userId, setActiveTab }) {
                                                                 <td style={{ padding: '8px 0' }}>{r.count}</td>
                                                                 <td style={{ padding: '8px 0', color: Number(r.vacancy) > 0 ? '#10b981' : '#ef4444' }}>{r.vacancy || 0}</td>
                                                                 <td style={{ padding: '8px 0' }}>₹{r.rentAmount}</td>
-                                                                <td style={{ padding: '8px 0' }}>{r.ac || 'No'}</td>
                                                             </tr>
                                                         ))
                                                     }

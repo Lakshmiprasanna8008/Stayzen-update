@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
     IoCardOutline,
     IoCheckmarkDoneCircleOutline,
@@ -7,9 +7,11 @@ import {
     IoShieldCheckmarkOutline,
     IoWalletOutline,
     IoTrendingUpOutline,
-    IoRefreshOutline
+    IoRefreshOutline,
+    IoDocumentTextOutline,
+    IoCloudUploadOutline
 } from 'react-icons/io5';
-import { getBankDetails, saveBankDetails } from '../services/dataService';
+import { getBankDetails, saveBankDetails, uploadImage } from '../services/dataService';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import './bankDetails.css';
@@ -25,12 +27,20 @@ export default function BankDetailsPage({ userId }) {
         accountType: 'Savings',
         upiId: '',
         razorpayAccountId: '',
-        onboardingStatus: 'Pending', // New state for automation
+        panNumber: '',
+        aadhaarNumber: '',
+        panImageUrl: '',
+        aadhaarImageUrl: '',
+        onboardingStatus: 'Pending',
         verified: false
     });
     const [isSavingBank, setIsSavingBank] = useState(false);
     const [bankSaveSuccess, setBankSaveSuccess] = useState(false);
     const [bankError, setBankError] = useState('');
+    const [panFile, setPanFile] = useState(null);
+    const [aadhaarFile, setAadhaarFile] = useState(null);
+    const panInputRef = useRef(null);
+    const aadhaarInputRef = useRef(null);
 
     useEffect(() => {
         if (!userId) return;
@@ -71,11 +81,39 @@ export default function BankDetailsPage({ userId }) {
             setBankError('🚫 Invalid IFSC format (Example: SBIN0001234)');
             return;
         }
+        const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+        if (!bankDetails.panNumber || !panRegex.test(bankDetails.panNumber.toUpperCase())) {
+            setBankError('🚫 Invalid PAN format (Example: ABCDE1234F)');
+            return;
+        }
+        if (!bankDetails.aadhaarNumber || bankDetails.aadhaarNumber.replace(/\s/g, '').length !== 12) {
+            setBankError('🚫 Aadhaar number must be 12 digits.');
+            return;
+        }
+        if (!bankDetails.panImageUrl && !panFile) {
+            setBankError('⚠️ Please upload your PAN card image.');
+            return;
+        }
+        if (!bankDetails.aadhaarImageUrl && !aadhaarFile) {
+            setBankError('⚠️ Please upload your Aadhaar card image.');
+            return;
+        }
         try {
             setIsSavingBank(true);
-            setBankError('');
+            setBankError('✨ Uploading documents...');
 
-            // 🚀 AUTOMATION: Initial Save of Bank Details
+            let panImageUrl = bankDetails.panImageUrl;
+            let aadhaarImageUrl = bankDetails.aadhaarImageUrl;
+
+            if (panFile) {
+                panImageUrl = await uploadImage(panFile, `pan_${userId}.jpg`, `kyc/${userId}`);
+            }
+            if (aadhaarFile) {
+                aadhaarImageUrl = await uploadImage(aadhaarFile, `aadhaar_${userId}.jpg`, `kyc/${userId}`);
+            }
+
+            setBankError('✨ Submitting to Razorpay for verification...');
+
             const dataToSave = {
                 accountHolderName: bankDetails.accountHolderName,
                 accountNumber: bankDetails.accountNumber,
@@ -83,37 +121,37 @@ export default function BankDetailsPage({ userId }) {
                 bankName: bankDetails.bankName,
                 accountType: bankDetails.accountType,
                 upiId: bankDetails.upiId || '',
+                panNumber: bankDetails.panNumber.toUpperCase(),
+                aadhaarNumber: bankDetails.aadhaarNumber.replace(/\s/g, ''),
+                panImageUrl,
+                aadhaarImageUrl,
                 verified: false,
                 savedAt: new Date().toISOString()
             };
-            await saveBankDetails(userId, dataToSave);
 
-            // ⚡ ADMIN APPROVAL FLOW: Just save details and wait for Admin to approve
-            console.log("Saving bank details for admin review...");
-            setBankError('✨ Saving details. Waiting for admin approval...'); 
-
-            // Save the details and set status to 'Pending'
-            await saveBankDetails(userId, { 
-                ...dataToSave, 
-                onboardingStatus: 'Pending',
-                verified: false 
+            // Save to Firebase — this automatically triggers the Cloud Function
+            // which creates the Razorpay linked account and submits KYC
+            await saveBankDetails(userId, {
+                ...dataToSave,
+                onboardingStatus: 'Processing',
+                verified: false
             });
 
-            setBankDetails(prev => ({ 
-                ...prev, 
-                onboardingStatus: 'Pending',
-                verified: false 
+            setBankDetails(prev => ({
+                ...prev,
+                onboardingStatus: 'Processing',
+                verified: false
             }));
             
             setBankSaveSuccess(true);
             setBankError('');
             
-            // Notify Admin of new bank details
+            // Notify Admin — for monitoring only, no action needed
             try {
                 await addDoc(collection(db, 'notifications'), {
-                    title: 'New Bank Details Submitted',
-                    message: `${bankDetails.accountHolderName} has submitted bank details for review.`,
-                    type: 'bank_approval',
+                    title: 'Vendor KYC Submitted to Razorpay',
+                    message: `${bankDetails.accountHolderName} submitted bank + KYC details. Razorpay verification in progress (3-4 days).`,
+                    type: 'bank_kyc',
                     targetId: 'admin',
                     vendorId: userId,
                     status: 'unread',
@@ -168,11 +206,17 @@ export default function BankDetailsPage({ userId }) {
                         </div>
                         <div className="status-text-content">
                             <div className="status-text-primary" style={{ color: '#ffffff', fontSize: '16px' }}>
-                                {bankDetails.accountNumber ? 'ACCOUNT LINKED' : 'ACCOUNT NOT ADDED'}
+                                {bankDetails.verified ? 'ACCOUNT VERIFIED' :
+                                 bankDetails.onboardingStatus === 'KYC Submitted' || bankDetails.onboardingStatus === 'Processing' ? 'KYC UNDER REVIEW' :
+                                 bankDetails.accountNumber ? 'ACCOUNT LINKED' : 'ACCOUNT NOT ADDED'}
                             </div>
                             <div className="status-text-secondary" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
-                                {bankDetails.accountNumber
+                                {bankDetails.verified
                                     ? `Money will be sent to ${bankDetails.bankName} (****${bankDetails.accountNumber.slice(-4)})`
+                                    : bankDetails.onboardingStatus === 'KYC Submitted' || bankDetails.onboardingStatus === 'Processing'
+                                    ? 'Your KYC has been submitted to Razorpay. Verification takes 3-4 business days.'
+                                    : bankDetails.accountNumber
+                                    ? `Account saved. Please complete KYC to activate payouts.`
                                     : 'Please add your bank account to receive payments from users.'}
                             </div>
                         </div>
@@ -274,16 +318,67 @@ export default function BankDetailsPage({ userId }) {
                         </div>
                     </div>
 
-                    <div className="bank-input-group" style={{ marginTop: '10px' }}>
-                        <label className="bank-label">RAZORPAY LINKED ACCOUNT ID (FOR AUTOMATED PAYOUTS)</label>
-                        <input
-                            type="text"
-                            className="bank-input"
-                            placeholder="e.g. acc_O88Z6mP..."
-                            value={bankDetails.razorpayAccountId}
-                            onChange={e => setBankDetails(p => ({ ...p, razorpayAccountId: e.target.value }))}
-                        />
+                    {/* KYC SECTION */}
+                    <div style={{ marginTop: '24px', marginBottom: '8px', padding: '10px 0', borderTop: '1px solid #f1f5f9' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <IoDocumentTextOutline size={18} color="#1aa79c" />
+                            <span style={{ fontSize: '13px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.5px' }}>KYC Documents (Required for Payouts)</span>
+                        </div>
+                        <p style={{ margin: '6px 0 0 0', fontSize: '11px', color: '#94a3b8' }}>Your documents are encrypted and shared only with Razorpay for verification. Takes 3-4 days.</p>
+                    </div>
 
+                    <div className="bank-form-row">
+                        <div className="bank-input-group">
+                            <label className="bank-label">PAN NUMBER <span style={{ color: '#ef4444' }}>*</span></label>
+                            <input
+                                type="text"
+                                className="bank-input"
+                                placeholder="e.g. ABCDE1234F"
+                                value={bankDetails.panNumber}
+                                onChange={e => setBankDetails(p => ({ ...p, panNumber: e.target.value.toUpperCase() }))}
+                                maxLength={10}
+                            />
+                        </div>
+                        <div className="bank-input-group">
+                            <label className="bank-label">AADHAAR NUMBER <span style={{ color: '#ef4444' }}>*</span></label>
+                            <input
+                                type="text"
+                                className="bank-input"
+                                placeholder="12-digit Aadhaar number"
+                                value={bankDetails.aadhaarNumber}
+                                onChange={e => setBankDetails(p => ({ ...p, aadhaarNumber: e.target.value.replace(/\D/g, '') }))}
+                                maxLength={12}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="bank-form-row">
+                        <div className="bank-input-group">
+                            <label className="bank-label">PAN CARD IMAGE <span style={{ color: '#ef4444' }}>*</span></label>
+                            <div
+                                style={{ border: '1.5px dashed #cbd5e1', borderRadius: '10px', padding: '14px', cursor: 'pointer', textAlign: 'center', background: panFile || bankDetails.panImageUrl ? '#f0fdf4' : '#f8fafc' }}
+                                onClick={() => panInputRef.current?.click()}
+                            >
+                                <IoCloudUploadOutline size={22} color={panFile || bankDetails.panImageUrl ? '#22c55e' : '#94a3b8'} />
+                                <p style={{ margin: '6px 0 0 0', fontSize: '12px', color: panFile || bankDetails.panImageUrl ? '#16a34a' : '#94a3b8', fontWeight: 600 }}>
+                                    {panFile ? panFile.name : bankDetails.panImageUrl ? 'PAN uploaded ✓' : 'Click to upload PAN card'}
+                                </p>
+                            </div>
+                            <input ref={panInputRef} type="file" accept="image/*,.pdf" style={{ display: 'none' }} onChange={e => setPanFile(e.target.files[0])} />
+                        </div>
+                        <div className="bank-input-group">
+                            <label className="bank-label">AADHAAR CARD IMAGE <span style={{ color: '#ef4444' }}>*</span></label>
+                            <div
+                                style={{ border: '1.5px dashed #cbd5e1', borderRadius: '10px', padding: '14px', cursor: 'pointer', textAlign: 'center', background: aadhaarFile || bankDetails.aadhaarImageUrl ? '#f0fdf4' : '#f8fafc' }}
+                                onClick={() => aadhaarInputRef.current?.click()}
+                            >
+                                <IoCloudUploadOutline size={22} color={aadhaarFile || bankDetails.aadhaarImageUrl ? '#22c55e' : '#94a3b8'} />
+                                <p style={{ margin: '6px 0 0 0', fontSize: '12px', color: aadhaarFile || bankDetails.aadhaarImageUrl ? '#16a34a' : '#94a3b8', fontWeight: 600 }}>
+                                    {aadhaarFile ? aadhaarFile.name : bankDetails.aadhaarImageUrl ? 'Aadhaar uploaded ✓' : 'Click to upload Aadhaar card'}
+                                </p>
+                            </div>
+                            <input ref={aadhaarInputRef} type="file" accept="image/*,.pdf" style={{ display: 'none' }} onChange={e => setAadhaarFile(e.target.files[0])} />
+                        </div>
                     </div>
 
                     <div className="bank-input-group" style={{ marginTop: '10px' }}>
@@ -351,9 +446,14 @@ export default function BankDetailsPage({ userId }) {
                     {/* 🔒 SECURITY & ACTION BOX */}
                     <div className="bank-card" style={{ background: '#0f172a', border: 'none' }}>
                         {bankSaveSuccess && (
-                            <div className="animate-fade" style={{ color: '#4ade80', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', fontSize: '13px', fontWeight: 800 }}>
-                                <IoCheckmarkDoneCircleOutline size={22} />
-                                BANK DETAILS SAVED
+                            <div className="animate-fade" style={{ color: '#4ade80', display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '20px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 800 }}>
+                                    <IoCheckmarkDoneCircleOutline size={22} />
+                                    KYC SUBMITTED TO RAZORPAY
+                                </div>
+                                <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', paddingLeft: '32px' }}>
+                                    Verification takes 3-4 business days. You'll be notified once approved.
+                                </div>
                             </div>
                         )}
 

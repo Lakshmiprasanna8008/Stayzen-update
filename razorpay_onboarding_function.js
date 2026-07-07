@@ -24,6 +24,9 @@ exports.createRazorpayLinkedAccount = functions.firestore
         // Exit if required bank details are missing
         if (!newData.accountNumber || !newData.ifscCode || !newData.accountHolderName) return null;
 
+        // Exit if KYC documents are missing
+        if (!newData.panNumber) return null;
+
         try {
             console.log(`Automating onboarding for user: ${userId}`);
 
@@ -43,15 +46,36 @@ exports.createRazorpayLinkedAccount = functions.firestore
 
             console.log("Account created on Razorpay:", rzpAccount.id);
 
-            // ⚡ Add Bank Account details to the newly created Razorpay Account
-            // In Production, you might need to add a Settlement Destination (Stakeholder/Bank)
-            // rzpAccount.stakeholders would flow here...
+            // ⚡ Submit Stakeholder KYC (PAN) to Razorpay for verification
+            try {
+                await razorpay.stakeholders.create(rzpAccount.id, {
+                    name: newData.accountHolderName,
+                    email: newData.email || `vendor_${userId}@stayzen.com`,
+                    relationship: { director: true },
+                    phone: { primary: newData.phone || "9999999999", secondary: "" },
+                    addresses: {
+                        residential: {
+                            street: "NA",
+                            city: "NA",
+                            state: "NA",
+                            postal_code: "110001",
+                            country: "IN"
+                        }
+                    },
+                    kyc: { pan: newData.panNumber }
+                });
+                console.log("Stakeholder KYC submitted for PAN:", newData.panNumber);
+            } catch (kycError) {
+                console.error("Stakeholder KYC submission failed:", kycError);
+                // Don't block — account is created, admin can resubmit KYC manually
+            }
 
-            // Update Firestore with the returned Account ID
+            // Update Firestore — verified stays false until Razorpay confirms (3-4 days)
             await admin.firestore().collection("bank").doc(userId).update({
                 razorpayAccountId: rzpAccount.id,
-                onboardingStatus: 'Linked',
-                verified: true,
+                onboardingStatus: 'KYC Submitted',
+                kycSubmittedAt: admin.firestore.FieldValue.serverTimestamp(),
+                verified: false,
                 updatedAt: admin.firestore.FieldValue.serverTimestamp()
             });
 
